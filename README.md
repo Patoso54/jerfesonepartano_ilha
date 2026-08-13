@@ -1,1 +1,0 @@
-# jerfesonepartano_ilha

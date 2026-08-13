@@ -7,11 +7,11 @@ export const api = axios.create({
 
 export async function buscarEndereco(cep: string): Promise<ViaCEPResponse> {
   try {
-    const { data } = await api.get<ViaCEPResponse>(`${cep}/json/`);
-    if ((data as any).erro) {
+    const response = await api.get<ViaCEPResponse>(`${cep}/json/`);
+    if (response.data.erro) {
       throw new Error('CEP não encontrado');
     }
-    return data;
+    return response.data;
   } catch (error) {
     console.error('Erro ao buscar CEP:', error);
     throw error;
